@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAG Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Mono:wght@400;700&family=Crimson+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #141821;
+            --bg-tertiary: #1a1f2e;
+            --accent-green: #00ff88;
+            --accent-red: #ff3366;
+            --accent-blue: #00d4ff;
+            --text-primary: #e8eaed;
+            --text-secondary: #9aa0a6;
+            --text-muted: #5f6368;
+            --border: #2a2f3e;
+            --shadow: rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            margin-bottom: 3rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 2rem;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Space Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px var(--shadow);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .stat-change {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .positive {
+            color: var(--accent-green);
+        }
+
+        .negative {
+            color: var(--accent-red);
+        }
+
+        .chart-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            animation: fadeIn 0.8s ease-out 0.4s both;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-family: 'Space Mono', monospace;
+        }
+
+        canvas {
+            max-height: 300px;
+        }
+
+        .holdings-section {
+            animation: fadeIn 0.8s ease-out 0.6s both;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .button {
+            background: var(--accent-blue);
+            color: var(--bg-primary);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .button:hover {
+            background: var(--accent-green);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 255, 136, 0.3);
+        }
+
+        .button-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .button-secondary:hover {
+            background: var(--bg-secondary);
+            border-color: var(--accent-blue);
+        }
+
+        .holdings-table {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--bg-tertiary);
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .ticker {
+            font-weight: 700;
+            color: var(--accent-blue);
+            font-family: 'Space Mono', monospace;
+            cursor: pointer;
+        }
+
+        .ticker:hover {
+            color: var(--accent-green);
+            text-decoration: underline;
+        }
+
+        .loading {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .transaction-log {
+            margin-top: 3rem;
+            animation: fadeIn 0.8s ease-out 0.8s both;
+        }
+
+        .log-entry {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent-blue);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .log-timestamp {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .error-message {
+            background: rgba(255, 51, 102, 0.1);
+            border: 1px solid var(--accent-red);
+            color: var(--accent-red);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .icon-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+        }
+
+        .icon-btn:hover {
+            background: var(--accent-blue);
+            color: var(--bg-primary);
+            border-color: var(--accent-blue);
+        }
+
+        .delete-btn:hover {
+            background: var(--accent-red);
+            border-color: var(--accent-red);
+        }
+
+        .performer-list {
+            font-size: 0.85rem;
+            line-height: 1.8;
+        }
+
+        .performer-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.3rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .performer-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-card.wide {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 768px) {
+            .stat-card.wide {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header style="position: relative;">
+            <button class="button button-secondary" onclick="openThesisModal()" style="position: absolute; top: 1rem; right: 1rem; padding: 0.5rem 1rem; font-size: 0.9rem;">💡 Thesis</button>
+            <h1>TAG Portfolio</h1>
+            <div class="subtitle">2026 Year-to-Date Performance</div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Created by Nick Maley</div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                Email: <a href="mailto:nick.maley@lplfinancial.com" style="color: var(--accent-blue); text-decoration: none;">nick.maley@lplfinancial.com</a> | Office: <a href="tel:+13312641566" style="color: var(--accent-blue); text-decoration: none;">331-264-1566</a>
+            </div>
+            <div class="error-message" style="margin-top: 1rem;">
+                <strong>📊 How It Works:</strong> Performance tracked from 1/2/2026 opening prices (hardcoded baseline).
+                <ul style="margin: 0.5rem 0 0 1.5rem;">
+                    <li>Baseline: 1/2/2026 opening prices (locked)</li>
+                    <li>Current prices update automatically from Yahoo Finance</li>
+                    <li>All users see the same performance metrics</li>
+                </ul>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Portfolio Value</div>
+                <div class="stat-value" id="portfolioValue">Loading...</div>
+                <div class="live-indicator">
+                    <div class="live-dot"></div>
+                    Live Quotes (Previous Day's Close)
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">YTD Return</div>
+                <div class="stat-value" id="ytdReturn">Loading...</div>
+                <div class="stat-change" id="ytdChange">--</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Starting Balance</div>
+                <div class="stat-value">$100,000</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">1/3/2026</div>
+            </div>
+            <div class="stat-card wide">
+                <div class="stat-label">Top 5 Performers YTD</div>
+                <div id="topPerformers" class="performer-list">Loading...</div>
+            </div>
+            <div class="stat-card wide">
+                <div class="stat-label">Bottom 5 Performers YTD</div>
+                <div id="bottomPerformers" class="performer-list">Loading...</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-header">
+                <div>
+                    <div class="chart-title">Portfolio Performance - Daily Tracking</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                        One snapshot saved per day. Graph will build over time as you check performance daily.
+                    </div>
+                </div>
+                <div class="live-indicator">
+                    <div class="live-dot"></div>
+                    Last updated: <span id="lastUpdate">--</span>
+                </div>
+            </div>
+            <canvas id="performanceChart"></canvas>
+        </div>
+
+        <div class="holdings-section">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">Holdings</div>
+                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                        <span id="stockCount">Loading...</span>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 0.75rem;">
+                    <button class="button button-secondary" onclick="openImportModal()">Import Baseline Prices</button>
+                    <button class="button button-secondary" onclick="refreshPrices()">🔄 Refresh Prices</button>
+                    <button class="button" style="background: var(--accent-green); border-color: var(--accent-green);" onclick="restoreAll51Stocks()">✅ Restore All 51 Stocks</button>
+                    <button class="button" onclick="openAddModal()">+ Add Position</button>
+                </div>
+            </div>
+            <div class="holdings-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticker</th>
+                            <th>Weight</th>
+                            <th>Current Price</th>
+                            <th>Starting Price (12/31/25)</th>
+                            <th>YTD Return</th>
+                            <th>Dollar Gain/Loss</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="holdingsTable">
+                        <tr><td colspan="7" class="loading">Loading holdings...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="transaction-log">
+            <div class="section-header">
+                <div class="section-title">Transaction Log</div>
+                <div style="display: flex; gap: 0.75rem;">
+                    <button class="button button-secondary" onclick="exportData()">📥 Export Portfolio Data</button>
+                    <button class="button button-secondary" onclick="resetDashboard()" style="background: var(--accent-red); border-color: var(--accent-red);">🗑️ Reset Portfolio</button>
+                </div>
+            </div>
+            <div id="transactionLog">
+                <div class="log-entry">
+                    <div class="log-timestamp">Portfolio created - January 14, 2026</div>
+                    <div>TAG Portfolio initialized with 51 positions starting from 1/3/2026 opening prices with $100,000 starting capital</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Edit Position</div>
+                <button class="close-btn" onclick="closeModal('editModal')">×</button>
+            </div>
+            <form onsubmit="updatePosition(event)">
+                <input type="hidden" id="editTicker">
+                <div class="form-group">
+                    <label>Ticker</label>
+                    <input type="text" id="editTickerDisplay" disabled>
+                </div>
+                <div class="form-group">
+                    <label>New Weight (%)</label>
+                    <input type="number" id="editWeight" step="0.01" min="0" max="100" required>
+                </div>
+                <button type="submit" class="button">Update Position</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Modal -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Add Position</div>
+                <button class="close-btn" onclick="closeModal('addModal')">×</button>
+            </div>
+            <form onsubmit="addPosition(event)">
+                <div class="form-group">
+                    <label>Ticker Symbol</label>
+                    <input type="text" id="addTicker" required style="text-transform: uppercase;">
+                </div>
+                <div class="form-group">
+                    <label>Weight (%)</label>
+                    <input type="number" id="addWeight" step="0.01" min="0" max="100" required>
+                </div>
+                <button type="submit" class="button">Add Position</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Import Baseline Prices Modal -->
+    <div class="modal" id="importModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Import Baseline Prices (1/3/2026 Open)</div>
+                <button class="close-btn" onclick="closeModal('importModal')">×</button>
+            </div>
+            <div style="margin-bottom: 1rem; font-size: 0.85rem; color: var(--text-secondary);">
+                Paste CSV data with format: TICKER,PRICE<br>
+                Example:<br>
+                TSLA,380.25<br>
+                AMD,118.75<br>
+                NVDA,495.20
+            </div>
+            <form onsubmit="importBaselines(event)">
+                <div class="form-group">
+                    <label>CSV Data (Ticker, Price)</label>
+                    <textarea id="importData" rows="15" style="width: 100%; padding: 0.75rem; background: var(--bg-tertiary); border: 1px solid var(--border); border-radius: 6px; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;" placeholder="TSLA,380.25&#10;AMD,118.75&#10;NVDA,495.20"></textarea>
+                </div>
+                <button type="submit" class="button">Import Baseline Prices</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Thesis Modal -->
+    <div class="modal" id="thesisModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <div class="modal-title">Portfolio Thesis</div>
+                <button class="close-btn" onclick="closeModal('thesisModal')">×</button>
+            </div>
+            <div style="line-height: 1.8; font-size: 1rem; color: var(--text-primary);">
+                <p style="margin-bottom: 1rem;">
+                    <strong style="color: var(--accent-blue);">TAG Portfolio</strong> stands for <strong>Thematic Aggressive Growth Portfolio</strong>.
+                </p>
+                <p style="margin-bottom: 1rem;">
+                    This portfolio seeks to provide exposure to public companies in industries focused on <strong style="color: var(--accent-green);">AI, robotics, space, energy, defense, fintech & biotech</strong>.
+                </p>
+                <p style="text-align: center; font-size: 1.2rem; color: var(--accent-blue); font-weight: bold; margin-top: 1.5rem;">
+                    Welcome to the future.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Current Prices Modal -->
+    <div class="modal" id="importCurrentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Import Current Prices</div>
+                <button class="close-btn" onclick="closeModal('importCurrentModal')">×</button>
+            </div>
+            <div style="margin-bottom: 1rem; font-size: 0.85rem; color: var(--text-secondary);">
+                Paste CSV data with format: TICKER,PRICE<br>
+                This will update the current prices to calculate YTD returns.
+            </div>
+            <form onsubmit="importCurrentPrices(event)">
+                <div class="form-group">
+                    <label>CSV Data (Ticker, Current Price)</label>
+                    <textarea id="importCurrentData" rows="15" style="width: 100%; padding: 0.75rem; background: var(--bg-tertiary); border: 1px solid var(--border); border-radius: 6px; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;" placeholder="TSLA,420.50&#10;AMD,125.30&#10;NVDA,505.80"></textarea>
+                </div>
+                <button type="submit" class="button">Import Current Prices</button>
+            </form>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // VERSION CONTROL - Increment this when you want to force refresh
+        const DASHBOARD_VERSION = "3.0";
+        
+        // Check version and clear old data if needed
+        const savedVersion = localStorage.getItem('dashboardVersion');
+        if (savedVersion !== DASHBOARD_VERSION) {
+            console.log(`Version mismatch (${savedVersion} vs ${DASHBOARD_VERSION}). Clearing old portfolio data...`);
+            localStorage.removeItem('portfolio'); // Clear old portfolio data
+            localStorage.setItem('dashboardVersion', DASHBOARD_VERSION);
+        }
+        
+        // Initial portfolio data - ALL 51 STOCKS
+        const initialPortfolio = {
+            "ABCL": 1.00, "ACHR": 1.00, "ALAB": 2.00, "AMD": 3.00, "ANET": 1.50,
+            "APH": 1.50, "APP": 2.00, "ASML": 3.00, "ASTS": 1.00, "AVGO": 3.00,
+            "AXTI": 2.00, "BBAI": 1.00, "CIFR": 2.00, "CRSP": 1.00, "CRWD": 2.00,
+            "CRWV": 2.00, "FIG": 1.50, "FIGR": 1.50, "FSLR": 2.00, "GLW": 1.50,
+            "HIMS": 2.00, "HOOD": 3.00, "INTC": 2.00, "IREN": 4.00, "KTOS": 1.50,
+            "LRCX": 2.00, "MP": 1.50, "MU": 3.00, "NBIS": 3.00, "NET": 2.00,
+            "NNE": 1.50, "NVTS": 1.50, "OKLO": 2.00, "PATH": 1.50, "PLTR": 3.00,
+            "RGTI": 1.00, "RKLB": 1.50, "RXRX": 1.00, "SERV": 1.00, "SITM": 2.00,
+            "SKYT": 1.00, "SMR": 1.50, "SOFI": 2.00, "SOUN": 1.00, "SYM": 2.00,
+            "TEM": 2.00, "TSLA": 5.00, "TSM": 3.00, "VRT": 3.00, "VST": 3.00,
+            "WULF": 1.00
+        };
+
+        // Portfolio state
+        let portfolio = { ...initialPortfolio };
+        
+        // HARDCODED BASELINE PRICES - 1/2/2026 Opening Prices
+        // These are permanently set and will always be available
+        let basePrices = {
+            "ABCL": 3.42, "ACHR": 7.67, "ALAB": 171.68, "AMD": 218.9, "ANET": 134.05,
+            "APH": 137.12, "APP": 683.37, "ASML": 1133.76, "ASTS": 74.34, "AVGO": 352.78,
+            "AXTI": 17.2, "BBAI": 5.6, "CIFR": 14.97, "CRSP": 52.72, "CRWD": 474,
+            "CRWV": 73.93, "FIG": 38, "FIGR": 41.74, "FSLR": 265.86, "GLW": 88.91,
+            "HIMS": 33, "HOOD": 115.48, "INTC": 37.77, "IREN": 39.01, "KTOS": 76.55,
+            "LRCX": 177.85, "MP": 51.48, "MU": 295.13, "NBIS": 86.99, "NET": 198.9,
+            "NNE": 25.15, "NVTS": 7.5, "OKLO": 73.99, "PATH": 16.5, "PLTR": 181.3,
+            "RGTI": 22.56, "RKLB": 70.63, "RXRX": 4.17, "SERV": 10.81, "SITM": 365.57,
+            "SKYT": 18.96, "SMR": 14.56, "SOFI": 26.66, "SOUN": 10.29, "SYM": 60.82,
+            "TEM": 60.21, "TSLA": 457.8, "TSM": 311.98, "VRT": 169.46, "VST": 163.89,
+            "WULF": 11.71
+        };
+        
+        let currentPrices = {};
+        let performanceHistory = []; // Will store daily snapshots
+        let transactionLog = [];
+        let chart = null;
+        const STARTING_PORTFOLIO_VALUE = 100000; // $100,000 starting capital
+
+        // Load saved data from localStorage
+        function loadSavedData() {
+            try {
+                // CRITICAL: Do NOT load portfolio from localStorage
+                // Always use the hardcoded 51 stocks with their weights
+                // Portfolio is already initialized above with all 51 stocks
+                
+                // Only load prices and history from localStorage
+                const savedBasePrices = localStorage.getItem('basePrices');
+                const savedCurrentPrices = localStorage.getItem('currentPrices');
+                const savedTransactionLog = localStorage.getItem('transactionLog');
+                const savedPerformanceHistory = localStorage.getItem('performanceHistory');
+                
+                // basePrices are already hardcoded above, but if localStorage has newer data, we can overlay it
+                if (savedBasePrices) {
+                    const saved = JSON.parse(savedBasePrices);
+                    // Merge saved prices with hardcoded ones (hardcoded takes precedence)
+                    basePrices = { ...saved, ...basePrices };
+                    console.log(`Merged baseline prices: ${Object.keys(basePrices).length} total`);
+                }
+                
+                if (savedCurrentPrices) {
+                    currentPrices = JSON.parse(savedCurrentPrices);
+                    console.log(`Loaded ${Object.keys(currentPrices).length} current prices`);
+                }
+                
+                if (savedTransactionLog) {
+                    transactionLog = JSON.parse(savedTransactionLog);
+                    console.log(`Loaded ${transactionLog.length} transaction log entries`);
+                }
+                
+                if (savedPerformanceHistory) {
+                    performanceHistory = JSON.parse(savedPerformanceHistory);
+                    console.log(`Loaded ${performanceHistory.length} days of performance history`);
+                }
+            } catch (error) {
+                console.error('Error loading saved data:', error);
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            try {
+                localStorage.setItem('portfolio', JSON.stringify(portfolio));
+                localStorage.setItem('basePrices', JSON.stringify(basePrices));
+                localStorage.setItem('currentPrices', JSON.stringify(currentPrices));
+                localStorage.setItem('transactionLog', JSON.stringify(transactionLog));
+                localStorage.setItem('performanceHistory', JSON.stringify(performanceHistory));
+                console.log(`Data saved: ${Object.keys(portfolio).length} positions, ${Object.keys(basePrices).length} baseline prices, ${Object.keys(currentPrices).length} current prices`);
+            } catch (error) {
+                console.error('Error saving data:', error);
+            }
+        }
+
+        // Auto-save every time data changes
+        function autoSave() {
+            saveData();
+        }
+
+        // Save daily performance snapshot
+        function saveDailySnapshot(metrics) {
+            const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+            
+            // Check if we already have a snapshot for today
+            const existingIndex = performanceHistory.findIndex(h => h.date === today);
+            
+            const snapshot = {
+                date: today,
+                portfolioValue: metrics.totalCurrentValue,
+                portfolioReturn: metrics.portfolioReturn,
+                gainLoss: metrics.portfolioGainLoss
+            };
+            
+            if (existingIndex >= 0) {
+                // Update today's snapshot
+                performanceHistory[existingIndex] = snapshot;
+            } else {
+                // Add new snapshot
+                performanceHistory.push(snapshot);
+            }
+            
+            // Keep only last 365 days
+            if (performanceHistory.length > 365) {
+                performanceHistory = performanceHistory.slice(-365);
+            }
+            
+            // Sort by date
+            performanceHistory.sort((a, b) => new Date(a.date) - new Date(b.date));
+            
+            autoSave();
+        }
+
+        // Fetch stock prices - get current price AND 12/31/2025 closing price
+        async function getStockPrice(ticker) {
+            // Fetch current price from Yahoo Finance
+            try {
+                const url = `https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1d&range=1d`;
+                const response = await fetch(url, {
+                    headers: { 'User-Agent': 'Mozilla/5.0' }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.chart && data.chart.result && data.chart.result[0]) {
+                        const meta = data.chart.result[0].meta;
+                        const currentPrice = meta.regularMarketPrice || meta.previousClose || meta.chartPreviousClose;
+                        
+                        if (currentPrice && currentPrice > 0) {
+                            console.log(`✓ ${ticker}: $${currentPrice.toFixed(2)}`);
+                            return { current: currentPrice };
+                        }
+                    }
+                }
+            } catch (error) {
+                console.log(`Failed to fetch ${ticker}: ${error.message}`);
+            }
+            
+            // Fallback: AllOrigins proxy
+            try {
+                const url = `https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1d&range=1d`;
+                const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
+                const response = await fetch(proxyUrl);
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.contents) {
+                        const data = JSON.parse(result.contents);
+                        if (data.chart && data.chart.result && data.chart.result[0]) {
+                            const meta = data.chart.result[0].meta;
+                            const currentPrice = meta.regularMarketPrice || meta.previousClose;
+                            
+                            if (currentPrice && currentPrice > 0) {
+                                console.log(`✓ ${ticker} (proxy): $${currentPrice.toFixed(2)}`);
+                                return { current: currentPrice };
+                            }
+                        }
+                    }
+                }
+            } catch (error) {
+                console.log(`Proxy failed for ${ticker}: ${error.message}`);
+            }
+            
+            console.error(`✗ All methods failed for ${ticker}`);
+            return null;
+        }
+            } catch (error) {
+                console.log(`AllOrigins proxy failed for ${ticker}: ${error.message}`);
+            }
+            
+            // Method 3: Finnhub (current price only)
+            try {
+                const response = await fetch(`https://finnhub.io/api/v1/quote?symbol=${ticker}&token=demo`);
+                if (response.ok) {
+                    const data = await response.json();
+                    const price = data.c || data.pc;
+                    if (price && price > 0) {
+                        console.log(`✓ Fetched ${ticker} from Finnhub: $${price.toFixed(2)} (no baseline available)`);
+                        return { current: price, baseline: null };
+                    }
+                }
+            } catch (error) {
+                console.log(`Finnhub failed for ${ticker}: ${error.message}`);
+            }
+            
+            console.error(`✗ All methods failed for ${ticker} - will use hardcoded baseline`);
+            return null;
+        }
+
+        // Batch fetch all current stock prices AND update baselines if available
+        async function fetchAllPrices() {
+            const tickers = Object.keys(portfolio);
+            console.log(`Fetching current prices for ${tickers.length} tickers...`);
+            console.log(`Baseline prices are LOCKED to 1/2/2026 opening values`);
+            
+            let successCount = 0;
+            let failCount = 0;
+            
+            // Fetch in smaller batches to avoid rate limiting
+            const batchSize = 3;
+            for (let i = 0; i < tickers.length; i += batchSize) {
+                const batch = tickers.slice(i, i + batchSize);
+                const promises = batch.map(ticker => getStockPrice(ticker));
+                const results = await Promise.all(promises);
+                
+                results.forEach((result, index) => {
+                    const ticker = batch[index];
+                    if (result && result.current) {
+                        currentPrices[ticker] = result.current;
+                        successCount++;
+                    } else {
+                        failCount++;
+                        // Keep last known price if fetch fails
+                        if (!currentPrices[ticker]) {
+                            currentPrices[ticker] = basePrices[ticker];
+                        }
+                    }
+                });
+                
+                // Show progress
+                console.log(`Progress: ${i + batch.length}/${tickers.length} tickers processed`);
+                
+                // Small delay between batches to avoid rate limiting
+                if (i + batchSize < tickers.length) {
+                    await new Promise(resolve => setTimeout(resolve, 500));
+                }
+            }
+            
+            console.log(`✓ Price fetch complete: ${successCount} successful, ${failCount} failed`);
+            
+            if (failCount > 0) {
+                console.warn(`Warning: ${failCount} stocks failed to fetch. Using last known prices.`);
+            }
+            
+            // Save updated prices
+            autoSave();
+        }
+
+        // Calculate portfolio metrics
+        function calculateMetrics() {
+            let totalCurrentValue = 0;
+            let totalBaseValue = 0;
+            const holdings = [];
+
+            for (const [ticker, weight] of Object.entries(portfolio)) {
+                // Base price is the imported baseline (1/3/2026 open or 12/31/2025 close)
+                const basePrice = basePrices[ticker] || 0;
+                
+                // Current price is either fetched or defaults to base (showing 0% change)
+                const currentPrice = currentPrices[ticker] || basePrice;
+                
+                if (basePrice === 0) {
+                    console.warn(`No baseline price for ${ticker} - skipping in calculations`);
+                    continue;
+                }
+                
+                // Calculate dollar allocation based on weight
+                // If portfolio weight is 3% and starting value is $100k, this position gets $3k
+                const baseAllocation = (weight / 100) * STARTING_PORTFOLIO_VALUE;
+                
+                // Calculate how many shares we can buy with that allocation at the baseline price
+                const shares = baseAllocation / basePrice;
+                
+                // Current value of this position = shares * current price
+                const currentValue = shares * currentPrice;
+                
+                // Base value should equal baseAllocation (sanity check)
+                const baseValue = shares * basePrice;
+                
+                // Dollar gain/loss for this position
+                const dollarGainLoss = currentValue - baseValue;
+                
+                const ytdReturn = ((currentPrice - basePrice) / basePrice) * 100;
+                
+                totalCurrentValue += currentValue;
+                totalBaseValue += baseValue;
+                
+                holdings.push({
+                    ticker,
+                    weight,
+                    shares,
+                    currentPrice,
+                    basePrice,
+                    currentValue,
+                    baseValue,
+                    dollarGainLoss,
+                    ytdReturn
+                });
+            }
+
+            // Portfolio return percentage
+            const portfolioReturn = totalBaseValue > 0 ? ((totalCurrentValue - totalBaseValue) / totalBaseValue) * 100 : 0;
+            
+            // Dollar gain/loss
+            const portfolioGainLoss = totalCurrentValue - totalBaseValue;
+            
+            // Sanity check: totalBaseValue should be close to $100,000
+            if (Math.abs(totalBaseValue - STARTING_PORTFOLIO_VALUE) > 1) {
+                console.warn(`Base value mismatch: ${totalBaseValue} vs expected ${STARTING_PORTFOLIO_VALUE}`);
+            }
+            
+            console.log(`Portfolio Calculation:
+  Base Value: $${totalBaseValue.toFixed(2)} (should be ~$100,000)
+  Current Value: $${totalCurrentValue.toFixed(2)}
+  Return: ${portfolioReturn.toFixed(2)}%
+  Gain/Loss: $${portfolioGainLoss.toFixed(2)}`);
+            
+            holdings.sort((a, b) => b.ytdReturn - a.ytdReturn);
+            
+            return {
+                totalCurrentValue,      // This IS the full portfolio value (e.g., $121,000)
+                totalBaseValue,         // This should be ~$100,000
+                portfolioReturn,        // This is the % return
+                portfolioGainLoss,      // This is the $ gain/loss
+                topPerformers: holdings.slice(0, 5),
+                bottomPerformers: holdings.slice(-5).reverse(),
+                holdings
+            };
+        }
+
+        // Update UI
+        function updateUI() {
+            const metrics = calculateMetrics();
+            
+            // Update stock count display
+            const stockCountText = `${Object.keys(portfolio).length} positions (${Object.keys(basePrices).length} with baseline prices)`;
+            const stockCountElement = document.getElementById('stockCount');
+            if (stockCountElement) {
+                stockCountElement.textContent = stockCountText;
+                // Highlight if not all 51
+                if (Object.keys(portfolio).length < 51) {
+                    stockCountElement.style.color = 'var(--accent-red)';
+                    stockCountElement.innerHTML = `⚠️ ${stockCountText} - Click "Restore All 51 Stocks"`;
+                } else {
+                    stockCountElement.style.color = 'var(--accent-green)';
+                }
+            }
+            
+            // Save daily snapshot for performance tracking
+            saveDailySnapshot(metrics);
+            
+            // Update stats
+            document.getElementById('portfolioValue').textContent = `$${metrics.totalCurrentValue.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            document.getElementById('ytdReturn').textContent = `${metrics.portfolioReturn >= 0 ? '+' : ''}${metrics.portfolioReturn.toFixed(2)}%`;
+            
+            // Show dollar gain/loss
+            const dollarGainLoss = `${metrics.portfolioGainLoss >= 0 ? '+' : ''}$${Math.abs(metrics.portfolioGainLoss).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            document.getElementById('ytdChange').textContent = dollarGainLoss;
+            document.getElementById('ytdChange').className = `stat-change ${metrics.portfolioReturn >= 0 ? 'positive' : 'negative'}`;
+            
+            // Update top performers
+            const topPerformersHTML = metrics.topPerformers.map((p, i) => 
+                `<div class="performer-item">
+                    <span>${i + 1}. <strong style="color: var(--accent-blue);">${p.ticker}</strong></span>
+                    <span class="positive">+${p.ytdReturn.toFixed(2)}%</span>
+                </div>`
+            ).join('');
+            document.getElementById('topPerformers').innerHTML = topPerformersHTML;
+            
+            // Update bottom performers
+            const bottomPerformersHTML = metrics.bottomPerformers.map((p, i) => 
+                `<div class="performer-item">
+                    <span>${i + 1}. <strong style="color: var(--accent-blue);">${p.ticker}</strong></span>
+                    <span class="negative">${p.ytdReturn.toFixed(2)}%</span>
+                </div>`
+            ).join('');
+            document.getElementById('bottomPerformers').innerHTML = bottomPerformersHTML;
+            
+            // Update holdings table
+            const tbody = document.getElementById('holdingsTable');
+            tbody.innerHTML = metrics.holdings.map(holding => `
+                <tr>
+                    <td><span class="ticker" onclick="viewTicker('${holding.ticker}')">${holding.ticker}</span></td>
+                    <td>${holding.weight.toFixed(2)}%</td>
+                    <td>$${holding.currentPrice.toFixed(2)}</td>
+                    <td>$${holding.basePrice.toFixed(2)}</td>
+                    <td class="${holding.ytdReturn >= 0 ? 'positive' : 'negative'}">
+                        ${holding.ytdReturn >= 0 ? '+' : ''}${holding.ytdReturn.toFixed(2)}%
+                    </td>
+                    <td class="${holding.dollarGainLoss >= 0 ? 'positive' : 'negative'}">
+                        ${holding.dollarGainLoss >= 0 ? '+' : ''}$${Math.abs(holding.dollarGainLoss).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                    </td>
+                    <td class="action-buttons">
+                        <button class="icon-btn" onclick="openEditModal('${holding.ticker}')">Edit</button>
+                        <button class="icon-btn delete-btn" onclick="deletePosition('${holding.ticker}')">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+            
+            // Update timestamp
+            document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString();
+            
+            // Update chart
+            updateChart();
+        }
+
+        // Chart setup
+        // Chart setup - uses saved daily performance history
+        function updateChart() {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            
+            // Use the saved performanceHistory from localStorage
+            const labels = performanceHistory.map(h => {
+                const date = new Date(h.date);
+                return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            });
+            
+            const dataPoints = performanceHistory.map(h => h.portfolioReturn);
+            
+            if (chart) {
+                chart.data.labels = labels;
+                chart.data.datasets[0].data = dataPoints;
+                chart.update();
+            } else {
+                chart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Portfolio Value ($)',
+                            data: dataPoints,
+                            borderColor: '#00d4ff',
+                            backgroundColor: 'rgba(0, 212, 255, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointHoverRadius: 8,
+                            pointBackgroundColor: '#00d4ff',
+                            pointBorderColor: '#0a0e17',
+                            pointBorderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        interaction: {
+                            mode: 'index',
+                            intersect: false
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                backgroundColor: '#1a1f2e',
+                                titleColor: '#e8eaed',
+                                bodyColor: '#e8eaed',
+                                borderColor: '#00d4ff',
+                                borderWidth: 1,
+                                padding: 12,
+                                displayColors: false,
+                                callbacks: {
+                                    title: function(context) {
+                                        const index = context[0].dataIndex;
+                                        if (performanceHistory[index]) {
+                                            return new Date(performanceHistory[index].date).toLocaleDateString('en-US', { 
+                                                weekday: 'short',
+                                                month: 'short', 
+                                                day: 'numeric',
+                                                year: 'numeric'
+                                            });
+                                        }
+                                        return '';
+                                    },
+                                    label: function(context) {
+                                        const index = context.dataIndex;
+                                        if (performanceHistory[index]) {
+                                            const value = performanceHistory[index].portfolioValue;
+                                            const returnPct = performanceHistory[index].portfolioReturn;
+                                            const gainLoss = performanceHistory[index].gainLoss;
+                                            
+                                            return [
+                                                `Value: $${value.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`,
+                                                `Return: ${returnPct >= 0 ? '+' : ''}${returnPct.toFixed(2)}%`,
+                                                `Gain/Loss: ${gainLoss >= 0 ? '+' : ''}$${Math.abs(gainLoss).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`
+                                            ];
+                                        }
+                                        return '';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                grid: {
+                                    color: '#2a2f3e'
+                                },
+                                ticks: {
+                                    color: '#9aa0a6',
+                                    callback: function(value) {
+                                        return value.toFixed(1) + '%';
+                                    }
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    color: '#2a2f3e'
+                                },
+                                ticks: {
+                                    color: '#9aa0a6',
+                                    maxRotation: 45,
+                                    minRotation: 45
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Modal functions
+        function openEditModal(ticker) {
+            document.getElementById('editTicker').value = ticker;
+            document.getElementById('editTickerDisplay').value = ticker;
+            document.getElementById('editWeight').value = portfolio[ticker];
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        function openAddModal() {
+            document.getElementById('addTicker').value = '';
+            document.getElementById('addWeight').value = '';
+            document.getElementById('addModal').classList.add('active');
+        }
+
+        function openImportModal() {
+            document.getElementById('importData').value = '';
+            document.getElementById('importModal').classList.add('active');
+        }
+
+        function openImportCurrentModal() {
+            document.getElementById('importCurrentData').value = '';
+            document.getElementById('importCurrentModal').classList.add('active');
+        }
+
+        function openThesisModal() {
+            document.getElementById('thesisModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Manual refresh prices
+        async function refreshPrices() {
+            if (Object.keys(basePrices).length === 0) {
+                alert('Please import baseline prices first!');
+                return;
+            }
+            
+            console.log('Manual refresh triggered...');
+            document.getElementById('portfolioValue').textContent = 'Refreshing prices...';
+            await fetchAllPrices();
+            updateUI();
+            alert('Prices refreshed successfully!');
+        }
+
+        // Debug function to see what's in localStorage
+        function debugPortfolio() {
+            const debug = {
+                portfolioInMemory: Object.keys(portfolio).length,
+                portfolioTickers: Object.keys(portfolio).sort(),
+                basePricesCount: Object.keys(basePrices).length,
+                currentPricesCount: Object.keys(currentPrices).length,
+                localStoragePortfolio: localStorage.getItem('portfolio') ? JSON.parse(localStorage.getItem('portfolio')) : null,
+                localStorageBasePrices: localStorage.getItem('basePrices') ? JSON.parse(localStorage.getItem('basePrices')) : null
+            };
+            
+            console.log('=== PORTFOLIO DEBUG INFO ===');
+            console.log(`Positions in memory: ${debug.portfolioInMemory}`);
+            console.log('Tickers:', debug.portfolioTickers);
+            console.log(`Baseline prices: ${debug.basePricesCount}`);
+            console.log(`Current prices: ${debug.currentPricesCount}`);
+            
+            if (debug.localStoragePortfolio) {
+                console.log(`LocalStorage portfolio: ${Object.keys(debug.localStoragePortfolio).length} positions`);
+            } else {
+                console.log('LocalStorage portfolio: EMPTY');
+            }
+            
+            if (debug.localStorageBasePrices) {
+                console.log(`LocalStorage basePrices: ${Object.keys(debug.localStorageBasePrices).length} prices`);
+            } else {
+                console.log('LocalStorage basePrices: EMPTY');
+            }
+            
+            alert(`Portfolio has ${debug.portfolioInMemory} positions in memory.\nCheck console (F12) for full details.`);
+        }
+
+        // Fix portfolio by restoring all stocks from saved baseline prices
+        function restoreAll51Stocks() {
+            console.log('=== RESTORING ALL 51 STOCKS ===');
+            
+            // Get baseline prices from localStorage
+            const savedBasePrices = localStorage.getItem('basePrices');
+            
+            if (!savedBasePrices) {
+                alert('No baseline prices found in storage. Please import baseline prices first.');
+                return;
+            }
+            
+            const basePricesData = JSON.parse(savedBasePrices);
+            console.log(`Found ${Object.keys(basePricesData).length} baseline prices in localStorage`);
+            
+            // Reset portfolio to all 51 stocks
+            portfolio = { ...initialPortfolio };
+            console.log(`Portfolio reset to ${Object.keys(portfolio).length} stocks`);
+            
+            // Restore baseline prices
+            basePrices = { ...basePricesData };
+            console.log(`Baseline prices restored: ${Object.keys(basePrices).length} prices`);
+            
+            // Set current prices equal to baseline for stocks that don't have current prices yet
+            const savedCurrentPrices = localStorage.getItem('currentPrices');
+            if (savedCurrentPrices) {
+                currentPrices = JSON.parse(savedCurrentPrices);
+            }
+            
+            // For any stock with a baseline but no current price, set current = baseline
+            for (const ticker in basePrices) {
+                if (!currentPrices[ticker]) {
+                    currentPrices[ticker] = basePrices[ticker];
+                }
+            }
+            
+            console.log(`Current prices: ${Object.keys(currentPrices).length} prices`);
+            
+            // Save everything
+            autoSave();
+            
+            // Update UI
+            updateUI();
+            
+            alert(`✅ Restored all 51 stocks!\n\nPortfolio: ${Object.keys(portfolio).length} stocks\nBaseline Prices: ${Object.keys(basePrices).length}\nCurrent Prices: ${Object.keys(currentPrices).length}`);
+        }
+
+        // Import baseline prices from CSV
+        async function importBaselines(event) {
+            event.preventDefault();
+            
+            const csvData = document.getElementById('importData').value.trim();
+            const lines = csvData.split('\n');
+            let imported = 0;
+            let notFound = [];
+            
+            lines.forEach(line => {
+                const [ticker, price] = line.split(',').map(s => s.trim());
+                if (ticker && price && !isNaN(parseFloat(price))) {
+                    const upperTicker = ticker.toUpperCase();
+                    if (portfolio[upperTicker]) {
+                        const priceValue = parseFloat(price);
+                        basePrices[upperTicker] = priceValue;
+                        // Set current price to baseline initially (will show 0% change until live update)
+                        currentPrices[upperTicker] = priceValue;
+                        imported++;
+                    } else {
+                        notFound.push(upperTicker);
+                    }
+                }
+            });
+            
+            let message = `Imported ${imported} baseline prices (1/3/2026 open) from CSV`;
+            if (notFound.length > 0) {
+                message += `. Not in portfolio: ${notFound.join(', ')}`;
+            }
+            
+            addTransactionLog(message);
+            autoSave(); // Save immediately after import
+            closeModal('importModal');
+            
+            alert(`Successfully imported ${imported} baseline prices! Data saved. Now fetching live current prices...`);
+            
+            // Remove the warning banner
+            const banner = document.querySelector('.error-message');
+            if (banner && imported > 0) {
+                banner.style.display = 'none';
+            }
+            
+            // Now fetch live prices
+            document.getElementById('portfolioValue').textContent = 'Fetching live prices...';
+            await fetchAllPrices();
+            updateUI();
+            autoSave(); // Save after fetching prices
+        }
+
+        // Import current prices from CSV
+        function importCurrentPrices(event) {
+            event.preventDefault();
+            
+            const csvData = document.getElementById('importCurrentData').value.trim();
+            const lines = csvData.split('\n');
+            let imported = 0;
+            let notFound = [];
+            
+            lines.forEach(line => {
+                const [ticker, price] = line.split(',').map(s => s.trim());
+                if (ticker && price && !isNaN(parseFloat(price))) {
+                    const upperTicker = ticker.toUpperCase();
+                    if (portfolio[upperTicker]) {
+                        currentPrices[upperTicker] = parseFloat(price);
+                        imported++;
+                    } else {
+                        notFound.push(upperTicker);
+                    }
+                }
+            });
+            
+            let message = `Updated ${imported} current prices from CSV`;
+            if (notFound.length > 0) {
+                message += `. Not in portfolio: ${notFound.join(', ')}`;
+            }
+            
+            addTransactionLog(message);
+            updateUI();
+            autoSave();
+            closeModal('importCurrentModal');
+            
+            alert(`Successfully updated ${imported} current prices!`);
+        }
+
+        // Position management
+        async function updatePosition(event) {
+            event.preventDefault();
+            
+            const ticker = document.getElementById('editTicker').value;
+            const oldWeight = portfolio[ticker];
+            const newWeight = parseFloat(document.getElementById('editWeight').value);
+            
+            portfolio[ticker] = newWeight;
+            
+            // Log transaction
+            addTransactionLog(`Weight change for ${ticker}: ${oldWeight.toFixed(2)}% → ${newWeight.toFixed(2)}%`);
+            
+            updateUI();
+            autoSave();
+            closeModal('editModal');
+        }
+
+        async function addPosition(event) {
+            event.preventDefault();
+            
+            const ticker = document.getElementById('addTicker').value.toUpperCase();
+            const weight = parseFloat(document.getElementById('addWeight').value);
+            
+            if (portfolio[ticker]) {
+                alert('Position already exists. Use Edit to modify.');
+                return;
+            }
+            
+            portfolio[ticker] = weight;
+            
+            // Fetch prices for new ticker
+            const prices = await getStockPrice(ticker);
+            if (prices) {
+                basePrices[ticker] = prices.base;
+                currentPrices[ticker] = prices.current;
+            }
+            
+            // Log transaction
+            addTransactionLog(`Added new position: ${ticker} at ${weight.toFixed(2)}%`);
+            
+            updateUI();
+            autoSave();
+            closeModal('addModal');
+        }
+
+        function deletePosition(ticker) {
+            if (!confirm(`Delete ${ticker} from portfolio?`)) return;
+            
+            const weight = portfolio[ticker];
+            delete portfolio[ticker];
+            delete basePrices[ticker];
+            delete currentPrices[ticker];
+            
+            addTransactionLog(`Removed position: ${ticker} (was ${weight.toFixed(2)}%)`);
+            
+            updateUI();
+            autoSave();
+        }
+
+        function viewTicker(ticker) {
+            window.open(`https://finance.yahoo.com/quote/${ticker}`, '_blank');
+        }
+
+        // Export all data as JSON
+        function exportData() {
+            const exportData = {
+                portfolio,
+                basePrices,
+                currentPrices,
+                transactionLog,
+                performanceHistory,
+                exportDate: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `tag-portfolio-backup-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+            
+            alert('Portfolio data exported successfully!');
+        }
+
+        // Reset dashboard (clear all data)
+        function resetDashboard() {
+            if (!confirm('Are you sure you want to reset TAG Portfolio? This will delete all your baseline prices, current prices, and transaction history. This action cannot be undone!')) {
+                return;
+            }
+            
+            if (!confirm('FINAL WARNING: All your data will be permanently deleted. Continue?')) {
+                return;
+            }
+            
+            // Clear localStorage
+            localStorage.removeItem('portfolio');
+            localStorage.removeItem('basePrices');
+            localStorage.removeItem('currentPrices');
+            localStorage.removeItem('transactionLog');
+            localStorage.removeItem('performanceHistory');
+            
+            alert('TAG Portfolio reset successfully. Refreshing page...');
+            location.reload();
+        }
+
+        function addTransactionLog(message) {
+            const logEntry = {
+                timestamp: new Date().toISOString(),
+                message: message
+            };
+            transactionLog.unshift(logEntry);
+            
+            const logDiv = document.createElement('div');
+            logDiv.className = 'log-entry';
+            logDiv.innerHTML = `
+                <div class="log-timestamp">${new Date().toLocaleString()}</div>
+                <div>${message}</div>
+            `;
+            document.getElementById('transactionLog').insertBefore(
+                logDiv, 
+                document.getElementById('transactionLog').firstChild
+            );
+        }
+
+        // Initialize and auto-refresh
+        async function initialize() {
+            console.log('==============================================');
+            console.log('TAG PORTFOLIO v2.0 - INITIALIZING');
+            console.log('==============================================');
+            console.log(`Portfolio: ${Object.keys(portfolio).length} positions`);
+            console.log(`Baseline prices: ${Object.keys(basePrices).length} hardcoded`);
+            console.log('All 51 tickers:', Object.keys(portfolio).sort().join(', '));
+            console.log('==============================================');
+            
+            // Load saved data from localStorage (this will NOT override portfolio)
+            loadSavedData();
+            
+            // Ensure all 51 stocks have current prices - set to baseline initially
+            for (const ticker in portfolio) {
+                if (!currentPrices[ticker] && basePrices[ticker]) {
+                    currentPrices[ticker] = basePrices[ticker];
+                }
+            }
+            console.log(`Current prices: ${Object.keys(currentPrices).length} initialized`);
+            
+            autoSave(); // Save the initialized state
+            // Display saved transaction log
+            if (transactionLog.length > 0) {
+                const logContainer = document.getElementById('transactionLog');
+                logContainer.innerHTML = ''; // Clear initial message
+                transactionLog.forEach(entry => {
+                    const logDiv = document.createElement('div');
+                    logDiv.className = 'log-entry';
+                    logDiv.innerHTML = `
+                        <div class="log-timestamp">${new Date(entry.timestamp).toLocaleString()}</div>
+                        <div>${entry.message}</div>
+                    `;
+                    logContainer.appendChild(logDiv);
+                });
+            }
+            
+            // Check if all 51 stocks are properly loaded
+            const portfolioCount = Object.keys(portfolio).length;
+            const baselineCount = Object.keys(basePrices).length;
+            
+            if (portfolioCount !== 51 || baselineCount !== 51) {
+                alert(`⚠️ ERROR: Not all stocks loaded!\n\nPortfolio: ${portfolioCount}/51 stocks\nBaseline Prices: ${baselineCount}/51\n\nPlease refresh the page with Ctrl+F5 (Windows) or Cmd+Shift+R (Mac) to force reload.`);
+            } else {
+                console.log('✅ SUCCESS: All 51 stocks loaded correctly!');
+            }
+            
+            // Hide warning banner since baseline prices are hardcoded
+            const banner = document.querySelector('.error-message');
+            if (banner) {
+                banner.style.display = 'none';
+            }
+            
+            document.getElementById('portfolioValue').textContent = 'Fetching live prices...';
+            document.getElementById('ytdReturn').textContent = 'Loading...';
+            
+            // Fetch current prices
+            await fetchAllPrices();
+            updateUI();
+            
+            console.log('TAG Portfolio initialized. Setting up auto-refresh...');
+            
+            // Refresh prices every 5 minutes (300 seconds)
+            setInterval(async () => {
+                console.log('Auto-refreshing prices...');
+                await fetchAllPrices();
+                updateUI();
+            }, 300000);
+        }
+
+        // Start
+        initialize();
+    </script>
+</body>
+</html>
+        
